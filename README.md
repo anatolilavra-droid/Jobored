@@ -7,6 +7,10 @@ An Awwwards-level UI mockup for **Jobored**, a freelance-platform layout — job
 
 **Live:** https://anatolilavra-droid.github.io/Jobored/
 
+Part of my [portfolio](https://anatolilavra-droid.github.io/Portfolio/).
+
+![Jobored hero section](docs/preview.png)
+
 ## Features
 
 - Cursor-reactive ambient glow and a custom dot cursor that scales over interactive elements
