@@ -352,6 +352,11 @@
   .view-profile-btn:hover{ transform:translateY(-2px); }
 
   footer{ text-align:center; padding:40px; font-size:12px; color:var(--ink-faint); font-family:'IBM Plex Mono',monospace; position:relative; z-index:1; }
+
+  .nav-link[aria-disabled="true"]{ opacity:.4; cursor:not-allowed; pointer-events:none; }
+  .nav-link[aria-disabled="true"]::after{ display:none; }
+
+  .budget{ font-size:12px; font-weight:700; color:var(--ink); }
 </style>
 </head>
 <body>
@@ -362,10 +367,10 @@
 <header id="siteHeader">
   <div class="logo display">Jobored</div>
   <nav>
-    <a class="nav-link active" href="#">Find Projects</a>
-    <a class="nav-link" href="#">Reports</a>
-    <a class="nav-link" href="#">My Contracts</a>
-    <a class="nav-link" href="#">Request Project</a>
+    <a class="nav-link active" href="#find-projects">Find Projects</a>
+    <a class="nav-link" aria-disabled="true" tabindex="-1">Reports</a>
+    <a class="nav-link" aria-disabled="true" tabindex="-1">My Contracts</a>
+    <a class="nav-link" aria-disabled="true" tabindex="-1">Request Project</a>
   </nav>
   <div class="nav-right">
     <button class="icon-btn" aria-label="Notifications">
@@ -384,26 +389,19 @@
   </div>
 </header>
 
-<main>
+<main id="find-projects">
   <section class="col">
     <div class="tabs" data-tabgroup="left">
       <div class="tab-indicator" style="width:106px; transform:translateX(0px);"></div>
-      <button class="tab active">Best Matches</button>
-      <button class="tab">Featured</button>
-      <button class="tab">Most Recent</button>
+      <button class="tab active" data-filter="best">Best Matches</button>
+      <button class="tab" data-filter="featured">Featured</button>
+      <button class="tab" data-filter="recent">Most Recent</button>
     </div>
 
     <div id="jobList"></div>
   </section>
 
   <section class="col">
-    <div class="tabs" data-tabgroup="center">
-      <div class="tab-indicator" style="width:106px; transform:translateX(0px);"></div>
-      <button class="tab active">Best Matches</button>
-      <button class="tab">Featured</button>
-      <button class="tab">Most Recent</button>
-    </div>
-
     <div class="detail-card">
       <div class="detail-head">
         <div class="detail-head-left">
@@ -411,8 +409,8 @@
             <img src="data:image/png;base64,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" alt="Project logo" style="width:100%;height:100%;object-fit:contain;border-radius:inherit;">
           </div>
           <div>
-            <div class="eyebrow">Elite Limited</div>
-            <div class="detail-title display">Figma Designer</div>
+            <div class="eyebrow" id="detailClient">Elite Limited</div>
+            <div class="detail-title display" id="detailTitle">Figma Designer</div>
           </div>
         </div>
         <button class="bookmark-btn" onclick="toggleSave(this)">
@@ -421,10 +419,10 @@
       </div>
 
       <div class="section-label">Project Overview</div>
-      <p class="body-text">We're looking for a Figma designer to help shape the entire mobile application experience — from early wireframes to a polished, production-ready UI kit. You'll work closely with our product and engineering team, translating research and business goals into interfaces that feel effortless to use.</p>
+      <p class="body-text" id="detailDesc">We're looking for a Figma designer to help shape the entire mobile application experience — from early wireframes to a polished, production-ready UI kit. You'll work closely with our product and engineering team, translating research and business goals into interfaces that feel effortless to use.</p>
 
       <div class="section-label">Skills</div>
-      <div class="tag-row">
+      <div class="tag-row" id="detailTags">
         <span class="tag">UI Designer</span>
         <span class="tag">Figma</span>
         <span class="tag">Landing Page</span>
@@ -433,8 +431,8 @@
       <div class="section-label">Detail Project</div>
       <div class="stat-grid">
         <div class="stat-box">
-          <div class="stat-num" data-count="5.00" data-decimals="2">0.00</div>
-          <div class="stat-sub">of 48 reviews</div>
+          <div class="stat-num" id="detailRating" data-count="5.00" data-decimals="2">0.00</div>
+          <div class="stat-sub"><span id="detailReviews">48</span> reviews</div>
           <div class="stars" style="margin-top:8px;">
             <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.6 6.1.6-4.6 4.2 1.3 6-5.4-3.1L4.6 17.4l1.3-6L1.3 7.2l6.1-.6z"/></svg>
             <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.6 6.1.6-4.6 4.2 1.3 6-5.4-3.1L4.6 17.4l1.3-6L1.3 7.2l6.1-.6z"/></svg>
@@ -444,7 +442,7 @@
           </div>
         </div>
         <div class="stat-box">
-          <div class="stat-num"><span data-count="28">0</span></div>
+          <div class="stat-num"><span id="detailProjects" data-count="28">0</span></div>
           <div class="stat-sub">success projects</div>
           <div class="stat-verified">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 1.4 2.8-.3 1.3 2.5 2.5 1.3-.3 2.8L22 12l-1.3 2.4.3 2.8-2.5 1.3-1.3 2.5-2.8-.3L12 22l-2.4-1.4-2.8.3-1.3-2.5-2.5-1.3.3-2.8L2 12l1.3-2.4-.3-2.8 2.5-1.3 1.3-2.5 2.8.3z"/></svg>
@@ -452,7 +450,7 @@
           </div>
         </div>
         <div class="stat-box">
-          <div class="stat-num">$<span data-count="60">0</span>k+</div>
+          <div class="stat-num">$<span id="detailSpent" data-count="60">0</span>k+</div>
           <div class="stat-sub">total spent</div>
           <div class="stat-verified">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 1.4 2.8-.3 1.3 2.5 2.5 1.3-.3 2.8L22 12l-1.3 2.4.3 2.8-2.5 1.3-1.3 2.5-2.8-.3L12 22l-2.4-1.4-2.8.3-1.3-2.5-2.5-1.3.3-2.8L2 12l1.3-2.4-.3-2.8 2.5-1.3 1.3-2.5 2.8.3z"/></svg>
@@ -517,10 +515,54 @@
 
 <script>
 const jobs = [
-  { desc:"We're looking for figma designers who can help designing the entire mobile application experience, from wireframe to hi-fi." },
-  { desc:"We're looking for figma designers who can help designing the entire mobile application experience end to end." },
-  { desc:"We're looking for figma designers who can help designing the entire mobile application, collaborating closely with engineering." },
-  { desc:"We're looking for figma designers who can help design a clean, modern dashboard interface for internal tools." },
+  {
+    title:"Product Designer — Mobile Banking App",
+    client:"Bright Path Studio",
+    desc:"We're looking for a Figma designer to help shape a mobile banking app experience — from early wireframes to a polished, production-ready UI kit. You'll work closely with our product and engineering team, translating research and business goals into interfaces that feel effortless to use.",
+    tags:["Figma","UI Design","Mobile App"],
+    budget:"$4,200 fixed",
+    proposals:"15 to 20",
+    featured:true,
+    postedDaysAgo:1,
+    rating:4.9, reviews:62, successProjects:34, totalSpent:85,
+    slug:"bp-design-04",
+  },
+  {
+    title:"Full-Stack Developer — Shipment Tracking Dashboard",
+    client:"Nordholt Logistics",
+    desc:"Build an internal dashboard for tracking shipments in real time. You'll build the React front end and a Node/PostgreSQL API, integrating with our existing carrier feeds. Prior logistics or B2B dashboard experience is a plus.",
+    tags:["React","Node.js","PostgreSQL"],
+    budget:"$45–$65/hr",
+    proposals:"20 to 50",
+    featured:false,
+    postedDaysAgo:5,
+    rating:4.7, reviews:41, successProjects:22, totalSpent:120,
+    slug:"nordholt-dev-19",
+  },
+  {
+    title:"SEO Content Writer — Sustainable Living Blog",
+    client:"Verdant & Co.",
+    desc:"We need a copywriter to produce weekly SEO-optimized blog posts for our sustainable living e-commerce brand. Topics range from product guides to lifestyle features. Familiarity with on-page SEO and a friendly, approachable voice required.",
+    tags:["Content Writing","SEO","Copywriting"],
+    budget:"$600 fixed",
+    proposals:"30 to 50",
+    featured:true,
+    postedDaysAgo:3,
+    rating:4.8, reviews:89, successProjects:56, totalSpent:40,
+    slug:"verdant-copy-22",
+  },
+  {
+    title:"Video Editor — Weekly Tech Review Series",
+    client:"Skyline Media Group",
+    desc:"Edit weekly YouTube tech review videos from raw footage to a finished cut — pacing, captions, light motion graphics, and color correction. Ongoing weekly work for the right editor who can hit a Friday deadline consistently.",
+    tags:["Video Editing","Premiere Pro","Motion Graphics"],
+    budget:"$20–$35/hr",
+    proposals:"10 to 15",
+    featured:false,
+    postedDaysAgo:8,
+    rating:4.6, reviews:27, successProjects:15, totalSpent:18,
+    slug:"skyline-video-11",
+  },
 ];
 
 const iconSvg = `<img src="data:image/png;base64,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" alt="Project logo" style="width:100%;height:100%;object-fit:contain;border-radius:inherit;">`;
@@ -531,49 +573,78 @@ const bookmarkSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 const list = document.getElementById('jobList');
 list.style.display='flex'; list.style.flexDirection='column'; list.style.gap='16px';
 
-jobs.forEach((job,i)=>{
-  const card = document.createElement('div');
-  card.className = 'job-card';
-  card.style.animationDelay = (i*0.08)+'s';
-  card.innerHTML = `
-    <div class="job-top">
-      <div class="job-icon">${iconSvg}</div>
-      <div class="job-title-row">
-        <div><div class="job-title">Figma Designer</div></div>
-        <button class="bookmark-btn" onclick="event.stopPropagation(); toggleSave(this)">${bookmarkSvg}</button>
+function sortedJobs(filter){
+  const withIndex = jobs.map((job,i)=>({job,i}));
+  if(filter==='featured'){
+    return withIndex.filter(x=>x.job.featured).map(x=>x.job);
+  }
+  if(filter==='recent'){
+    return withIndex.slice().sort((a,b)=>a.job.postedDaysAgo-b.job.postedDaysAgo).map(x=>x.job);
+  }
+  // 'best' — the platform's default match ranking (array order)
+  return withIndex.map(x=>x.job);
+}
+
+function updateDetail(job){
+  document.getElementById('detailClient').textContent = job.client;
+  document.getElementById('detailTitle').textContent = job.title;
+  document.getElementById('detailDesc').textContent = job.desc;
+  document.getElementById('detailTags').innerHTML = job.tags.map(t=>`<span class="tag">${t}</span>`).join('');
+  document.getElementById('detailRating').setAttribute('data-count', job.rating.toFixed(2));
+  document.getElementById('detailReviews').textContent = job.reviews;
+  document.getElementById('detailProjects').setAttribute('data-count', job.successProjects);
+  document.getElementById('detailSpent').setAttribute('data-count', job.totalSpent);
+  document.getElementById('jobUrl').textContent = `jobored.com/job/${job.slug}`;
+  animateCounters(document.querySelector('.detail-card'));
+}
+
+function renderJobs(filter){
+  list.innerHTML = '';
+  const filtered = sortedJobs(filter);
+  filtered.forEach((job,i)=>{
+    const card = document.createElement('div');
+    card.className = 'job-card reveal';
+    card.style.animationDelay = (i*0.08)+'s';
+    card.innerHTML = `
+      <div class="job-top">
+        <div class="job-icon">${iconSvg}</div>
+        <div class="job-title-row">
+          <div><div class="job-title">${job.title}</div></div>
+          <button class="bookmark-btn" onclick="event.stopPropagation(); toggleSave(this)">${bookmarkSvg}</button>
+        </div>
       </div>
-    </div>
-    <p class="job-desc">${job.desc}</p>
-    <div class="tag-row">
-      <span class="tag">Ui Designer</span>
-      <span class="tag">Figma</span>
-      <span class="tag">Landing Page</span>
-    </div>
-    <div class="job-foot">
-      <div class="stars">${starSvg.repeat(5)}</div>
-      <div class="verified">${verifiedSvg}Project Verified</div>
-      <div class="proposals">Proposals: <b>10 to 15</b></div>
-    </div>
-  `;
-  card.addEventListener('click', ()=>{
-    document.querySelectorAll('.job-card').forEach(c=>c.classList.remove('selected'));
-    card.classList.add('selected');
+      <p class="job-desc">${job.desc}</p>
+      <div class="tag-row">${job.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <div class="job-foot">
+        <div class="budget mono">${job.budget}</div>
+        <div class="verified">${verifiedSvg}Project Verified</div>
+        <div class="proposals">Proposals: <b>${job.proposals}</b></div>
+      </div>
+    `;
+    card.addEventListener('click', ()=>{
+      document.querySelectorAll('.job-card').forEach(c=>c.classList.remove('selected'));
+      card.classList.add('selected');
+      updateDetail(job);
+    });
+    list.appendChild(card);
   });
-  list.appendChild(card);
-});
-list.firstElementChild.classList.add('selected');
+  if(list.firstElementChild){
+    list.firstElementChild.classList.add('selected');
+    updateDetail(filtered[0]);
+  }
+}
+
+renderJobs('best');
 
 window.addEventListener('load', ()=>{
-  document.querySelectorAll('.job-card').forEach(c=>c.classList.add('reveal'));
   document.querySelector('.detail-card').classList.add('reveal');
   document.querySelector('.profile-card').classList.add('reveal');
   document.querySelector('.side-card').classList.add('reveal');
   setTimeout(()=>{ document.getElementById('connectBar').style.width='72%'; }, 500);
-  animateCounters();
 });
 
-function animateCounters(){
-  document.querySelectorAll('[data-count]').forEach(el=>{
+function animateCounters(root){
+  (root||document).querySelectorAll('[data-count]').forEach(el=>{
     const target = parseFloat(el.getAttribute('data-count'));
     const decimals = parseInt(el.getAttribute('data-decimals')||'0');
     const dur = 1200; const start = performance.now();
@@ -605,6 +676,7 @@ document.querySelectorAll('.tabs').forEach(group=>{
       tabs.forEach(t=>t.classList.remove('active'));
       tab.classList.add('active');
       place(tab);
+      if(tab.dataset.filter) renderJobs(tab.dataset.filter);
     });
   });
   window.addEventListener('resize', ()=> place(group.querySelector('.tab.active')));
@@ -639,19 +711,22 @@ document.querySelectorAll('a, button, .job-card, .skill-chip').forEach(el=>{
   el.addEventListener('mouseleave', ()=> dot.classList.remove('big'));
 });
 
-document.addEventListener('mousemove', (e)=>{
-  document.querySelectorAll('.job-card').forEach(card=>{
-    const r = card.getBoundingClientRect();
-    if(e.clientX>r.left && e.clientX<r.right && e.clientY>r.top && e.clientY<r.bottom){
-      const px = (e.clientX-r.left)/r.width - 0.5;
-      const py = (e.clientY-r.top)/r.height - 0.5;
-      card.style.transform = `perspective(800px) rotateY(${px*4}deg) rotateX(${-py*4}deg) translateY(-2px)`;
-    }
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!prefersReducedMotion){
+  document.addEventListener('mousemove', (e)=>{
+    document.querySelectorAll('.job-card').forEach(card=>{
+      const r = card.getBoundingClientRect();
+      if(e.clientX>r.left && e.clientX<r.right && e.clientY>r.top && e.clientY<r.bottom){
+        const px = (e.clientX-r.left)/r.width - 0.5;
+        const py = (e.clientY-r.top)/r.height - 0.5;
+        card.style.transform = `perspective(800px) rotateY(${px*4}deg) rotateX(${-py*4}deg) translateY(-2px)`;
+      }
+    });
   });
-});
-document.querySelectorAll('.job-card').forEach(card=>{
-  card.addEventListener('mouseleave', ()=>{ card.style.transform=''; });
-});
+  document.addEventListener('mouseleave', (e)=>{
+    if(e.target.classList && e.target.classList.contains('job-card')) e.target.style.transform='';
+  }, true);
+}
 </script>
 </body>
 </html>
